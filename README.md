@@ -2,7 +2,7 @@
 
 <img src="assets/header.svg" width="100%" alt="XINRUI · LLM tinkerer · OSS contributor — “Staying curious, staying genuine, and staying true to myself.”" />
 
-<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1422 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 30 stars · 22 merged PRs · 11 repos · 4 followers" />
+<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1419 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 30 stars · 22 merged PRs · 11 repos · 4 followers" />
 
 <img src="assets/achievements.svg" width="100%" alt="Achievements (2020–2024, college years): 3 papers as co-first or corresponding author; Silver national award, 2022 Chinese Collegiate Computing Competition; 20+ provincial awards gold &amp; silver; 5 patents &amp; software copyrights" />
 
@@ -14,7 +14,7 @@
 <a href="https://xinrui-z.github.io"><img src="assets/cart-blog.svg" width="49%" alt="xinrui-z.github.io: my little corner of the web" /></a>
 
 
-<img src="assets/journey.svg" width="100%" alt="The last year as a platformer level: 1422 contributions, best week 109" />
+<img src="assets/journey.svg" width="100%" alt="The last year as a platformer level: 1419 contributions, best week 109" />
 
 <details>
 <summary><sub>PRESS START</sub></summary>
