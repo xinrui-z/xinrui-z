@@ -1,0 +1,134 @@
+{
+ "updated": "Dec 2026",
+ "now": [
+  [
+   "Reading",
+   "Meditations, by Marcus Aurelius"
+  ],
+  [
+   "Baking",
+   "Working on a low-fat, high-protein sandwich loaf"
+  ],
+  [
+   "Riding",
+   "Aiming for 20.27 km (12.6 mi) on New Year’s Eve to ring in 2027"
+  ],
+  [
+   "Thinking",
+   "Figuring out who I am and what I really want"
+  ]
+ ],
+ "reading": [
+  {
+   "title": "Red Star Over China",
+   "original": "红星照耀中国",
+   "author": "Edgar Snow",
+   "note": "Even in the dead of a northern winter, the heart can bloom like a plum blossom."
+  },
+  {
+   "title": "The Ming Dynasty, As It Was",
+   "original": "明朝那些事儿",
+   "author": "Dangnian Mingyue",
+   "note": "Live life on your own terms."
+  },
+  {
+   "title": "The Last Quarter of the Moon",
+   "original": "额尔古纳河右岸",
+   "author": "Chi Zijian",
+   "note": "Hardship is just part of life, and letting go is something you have to learn."
+  },
+  {
+   "title": "Me and the Temple of Earth",
+   "original": "我与地坛",
+   "author": "Shi Tiesheng",
+   "note": "No need to fear the end, or to fight every hard thing that comes your way."
+  },
+  {
+   "title": "The Lychee Road",
+   "original": "长安的荔枝",
+   "author": "Ma Boyong",
+   "note": "The first time through, I missed the point. Later, I saw myself in the story."
+  }
+ ],
+ "kitchen": {
+  "dishes": [
+   "Wensi tofu soup",
+   "Pork ribs with Longjing tea",
+   "White-cut chicken",
+   "Braised prawns"
+  ],
+  "pastries": [
+   "Steamed buns",
+   "Rose buns",
+   "Pumpkin buns",
+   "Rustic loaves"
+  ],
+  "filled": [
+   "Dumplings",
+   "Wontons"
+  ],
+  "favoriteFilling": "Shrimp"
+ },
+ "chapters": [
+  {
+   "key": "university",
+   "name": "College",
+   "start": "2020-09-01",
+   "end": "2024-06-30",
+   "span": "2020–2024"
+  },
+  {
+   "key": "founding",
+   "name": "AI startup",
+   "start": "2024-07-01",
+   "end": "2024-12-31",
+   "span": "Jul – Dec 2024"
+  },
+  {
+   "key": "pause",
+   "name": "Time off",
+   "start": "2025-01-01",
+   "end": "2025-06-30",
+   "span": "Jan – Jun 2025"
+  },
+  {
+   "key": "now",
+   "name": "Product & operations",
+   "start": "2025-07-01",
+   "end": "now",
+   "span": "Jul 2025 – now"
+  }
+ ],
+ "habits": [
+  "Fitness",
+  "Cooking",
+  "Cycling",
+  "Walking"
+ ],
+ "records": [
+  {
+   "vine": "fitness",
+   "date": "2021-01-03",
+   "title": "Longest run: 8 km"
+  },
+  {
+   "vine": "fitness",
+   "date": "2022-11-27",
+   "title": "Fastest run: 3:40 per km"
+  },
+  {
+   "vine": "cycling",
+   "date": "2026-10-06",
+   "title": "Longest ride: 18.04 km"
+  },
+  {
+   "vine": "fitness",
+   "date": "2026-11-25",
+   "title": "Lowest body fat: 14%"
+  }
+ ],
+ "awards": [
+  "Outstanding Undergraduate Thesis Award, ACF, 2024",
+  "Named a Pioneer Volunteer by the China Foundation for Poverty Alleviation, 2020 and 2021"
+ ]
+}

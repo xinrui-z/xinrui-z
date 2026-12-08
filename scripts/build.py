@@ -7,13 +7,24 @@ white plus one accent colour. Writes into ../assets/ :
 
   header.svg          night scene: moon, clouds, mountains, fireflies, the
                       name assembling itself, and xinrui saying the motto
-  status.svg          level, EXP and four numbers
+  status.svg          character sheet: level, class (MBTI), perks, four numbers
+  quests.svg          what I'm up to now, as a quest log
+  chapters.svg        life so far as a world map, with YOU ARE HERE
+  achievements.svg    papers, awards, patents as achievement toasts
   cart-free-llm.svg   pinned repos as game cartridges
   cart-blog.svg
   journey.svg         the last year of contributions as a platformer level;
                       a tiny xinrui hops across, collects coins, reaches a flag
 
-Standard library only:
+It also rewrites the "secret room" (bookshelf, kitchen, awards) and the image
+alt text in ../README.md.
+
+The personal bits (Now, chapters, habits, books, kitchen) come from
+the personal site's data.js, so editing the site updates this profile on the
+next daily run. A copy of what was used is kept in ../data/site.json and
+used if the site can't be reached.
+
+Python standard library, plus Node to read data.js:
     python3 scripts/build.py
 With GITHUB_TOKEN set it uses the GraphQL API for the calendar; without one
 it reads the public contributions page instead.
@@ -27,6 +38,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -57,6 +69,22 @@ CARTRIDGES = [
         "meta": "BLOG · VISIT",
     },
 ]
+PERSONALITY = {  # 16personalities: INTJ = "Architect", -A = Assertive
+    "class": "ARCHITECT",
+    "type": "INTJ-A",
+    "traits": "STRATEGIC · INDEPENDENT · SELF-ASSURED",
+}
+SITE_URL = "https://xinrui-z.github.io"
+SITE_DATA = "https://raw.githubusercontent.com/xinrui-z/xinrui-z.github.io/main/data.js"
+# Not on the personal site, so they live here. Write normal case: the pixel
+# font uppercases it, and the README alt text uses it as written.
+ACHIEVEMENTS_SPAN = "2020–2024 · college years"
+ACHIEVEMENTS = [  # (icon, value, title, note); title and note wrap to fit
+    ("paper", "3", "papers", "as co-first or corresponding author"),
+    ("medal", "Silver", "national award · 2022", "Chinese Collegiate Computing Competition"),
+    ("trophy", "20+", "provincial awards", "gold & silver"),
+    ("seal", "5", "patents &", "software copyrights"),
+]
 
 # ------------------------------------------------------------------ style --
 
@@ -65,6 +93,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 STRICT = bool(os.environ.get("CI"))  # in Actions: fail rather than commit fake data
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 UA = "pixel-profile-cards"
+MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
 
 # ------------------------------------------------------- 5x7 pixel font --
 # Each line: <char> then 7 rows of 5 cells. Only uppercase; input is upper()'d.
@@ -141,11 +170,34 @@ for _k, _v in FONT.items():
 
 ALIASES = {">": "▶", "*": "★"}
 ADV = 6  # 5 px glyph + 1 px gap
+PUNCT = str.maketrans({"’": "'", "‘": "'", "“": "'", "”": "'", '"': "'", "–": "-", "—": "-", "→": "-", "×": "X", "é": "E"})
 
 
 def norm(ch: str) -> str:
     ch = ALIASES.get(ch, ch.upper())
     return ch if ch in FONT else "?"
+
+
+def clean(t: str) -> str:
+    """Site text -> what the pixel font can draw."""
+    t = str(t).translate(PUNCT).replace("…", "...")
+    return re.sub(r"\s+", " ", t).strip().upper()
+
+
+def wrap(t: str, s: int, maxw: int, max_lines: int = 3) -> list[str]:
+    lines, cur = [], ""
+    for w in t.split():
+        cand = f"{cur} {w}".strip()
+        if not cur or text_width(cand, s) <= maxw:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[: max_lines - 1] + [" ".join(lines[max_lines - 1 :])]
+    return [fit(line, s, maxw) for line in lines]
 
 
 def text_width(t: str, s: int) -> int:
@@ -304,6 +356,185 @@ ICONS = {
     "merge": ["##...##", "##...##", ".#...#.", ".#..#..", ".#.#...", ".##....", "##....."],
     "book": ["######.", "#....#.", "#.##.#.", "#....##", "#.##.##", "#....##", "#######"],
     "ally": ["..###..", "..###..", "..###..", ".......", ".#####.", "#######", "#######"],
+}
+
+# Quest-log icons, drawn light-on-dark: '#' white, 'a' accent. Picked by the
+# first word of the Now label; anything unknown gets the scroll.
+QUEST_ICONS = {
+    "read": [
+        " ###   ### ",
+        "#   # #   #",
+        "# ## # ## #",
+        "#   # #   #",
+        "# ## # ## #",
+        "#   # #   #",
+        "# ## # ## #",
+        " ###a#a### ",
+        "     a     ",
+    ],
+    "bak": [
+        "  #######  ",
+        " #       # ",
+        "#  a a a  #",
+        "#         #",
+        " #       # ",
+        " #       # ",
+        " #       # ",
+        " ######### ",
+    ],
+    "cook": [
+        "   a  a    ",
+        "    a  a   ",
+        "  #######  ",
+        "###     ###",
+        "  #     #  ",
+        "  #     #  ",
+        "   #####   ",
+    ],
+    "rid": [
+        "         ##  ",
+        "  ###     #  ",
+        "   #     #   ",
+        "   #######   ",
+        " ###  #  ### ",
+        "#   ## ##   #",
+        "# a #   # a #",
+        "#   #   #   #",
+        " ###     ### ",
+    ],
+    "think": [
+        "  ######  ",
+        " #      # ",
+        "#  a  a  #",
+        "#        #",
+        " #      # ",
+        "  ## ###  ",
+        "    #     ",
+        "  ##      ",
+        " #        ",
+    ],
+    "scroll": [
+        " ######## ",
+        "#        #",
+        " # aaaa # ",
+        " #      # ",
+        " # aaa  # ",
+        " #      # ",
+        "#        #",
+        " ######## ",
+    ],
+}
+
+# Achievement icons, dark on a white tile ('a' accent, 'm' grey).
+TROPHY_ICONS = {
+    "paper": [
+        "#######   ",
+        "#     ##  ",
+        "# ### # # ",
+        "#     ####",
+        "# ###### #",
+        "#        #",
+        "# ###### #",
+        "#        #",
+        "# aaaa   #",
+        "#        #",
+        "##########",
+    ],
+    "medal": [
+        " aa    aa ",
+        "  aa  aa  ",
+        "   aaaa   ",
+        "    aa    ",
+        "   ####   ",
+        "  #mmmm#  ",
+        " #mm##mm# ",
+        " #m#mm#m# ",
+        " #mm##mm# ",
+        "  #mmmm#  ",
+        "   ####   ",
+    ],
+    "trophy": [
+        " ######### ",
+        "## ##a## ##",
+        "#  #aaa#  #",
+        "## ##a## ##",
+        "  #######  ",
+        "   #####   ",
+        "    ###    ",
+        "     #     ",
+        "    ###    ",
+        "  #######  ",
+    ],
+    "seal": [
+        "##########",
+        "#        #",
+        "# ###### #",
+        "#        #",
+        "# ####   #",
+        "#     aa #",
+        "#    aaaa#",
+        "#     aa #",
+        "######aa##",
+        "     a  a ",
+    ],
+}
+
+# World-map icons, dark on a white tile ('a' accent). Picked by the chapter's
+# key on the site; anything unknown gets the flag.
+MAP_ICONS = {
+    "university": [
+        "     ##     ",
+        "   ######   ",
+        " ########## ",
+        "############",
+        " ########## ",
+        "  ######  # ",
+        "  ######  # ",
+        "   ####   # ",
+        "         ## ",
+    ],
+    "founding": [
+        "     ##     ",
+        "    ####    ",
+        "    #  #    ",
+        "    ####    ",
+        "    ####    ",
+        "   ######   ",
+        "  ## ## ##  ",
+        "  #  ##  #  ",
+        "     ##     ",
+        "    a  a    ",
+        "     aa     ",
+    ],
+    "pause": [
+        "       a a  ",
+        "     ##  a  ",
+        "    #  #    ",
+        "   #    #   ",
+        "  #  ##  #  ",
+        " #  #  #  # ",
+        "#  #    #  #",
+        "############",
+    ],
+    "now": [
+        "  ########  ",
+        "  #      #  ",
+        "  # #  # #  ",
+        "  #      #  ",
+        "  #  ##  #  ",
+        "  ########  ",
+        " ########## ",
+        "############",
+    ],
+    "flag": [
+        "  #######   ",
+        "  ########  ",
+        "  #######   ",
+        "  #         ",
+        "  #         ",
+        "  #         ",
+        " ###        ",
+    ],
 }
 
 PAL = {"#": BG, ".": FG, "o": FG, "a": ACCENT, "m": MID, "d": DIM, "k": DARK, "i": DEEP}
@@ -587,12 +818,59 @@ def calendar():
     return total, weeks, False
 
 
+# Runs the site's data.js in a bare V8 context and prints the parts we use.
+NODE_DUMP = r"""
+const vm = require("vm"), fs = require("fs");
+const ctx = { window: {} };
+vm.runInNewContext(fs.readFileSync(0, "utf8"), ctx, { timeout: 2000 });
+const S = ctx.window.SITE || {}, L = ctx.window.LIFE || {};
+const pick = (o, ks) => Object.fromEntries(ks.filter(k => o && o[k] !== undefined).map(k => [k, o[k]]));
+process.stdout.write(JSON.stringify({
+  updated: S.updated || "",
+  now: S.now || [],
+  reading: (S.reading || []).map(b => pick(b, ["title", "original", "author", "note"])),
+  kitchen: S.kitchen || {},
+  chapters: (L.limbs || []).map(l => pick(l, ["key", "name", "start", "end", "span"])),
+  habits: (L.vines || []).map(v => v.title || v.label).filter(Boolean),
+  records: (L.marks || []).map(m => pick(m, ["vine", "date", "title"])),
+  awards: L.awards || [],
+}, null, 1));
+"""
+
+
+def site_data() -> dict:
+    """The personal site's data.js, with a committed copy as the fallback."""
+    cache = OUT.parent / "data" / "site.json"
+    try:
+        with _open(SITE_DATA) as resp:
+            js = resp.read().decode("utf-8")
+        out = subprocess.run(
+            ["node", "-e", NODE_DUMP], input=js, capture_output=True, text=True, timeout=30, check=True
+        ).stdout
+        data = json.loads(out)
+        if not data.get("now") or not data.get("chapters"):
+            raise RuntimeError("data.js parsed, but has no Now box or chapters")
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"site: {len(data['now'])} now, {len(data['chapters'])} chapters, {len(data['records'])} records")
+        return data
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] site data: {e}", file=sys.stderr)
+        if cache.exists():
+            print("site: using data/site.json")
+            return json.loads(cache.read_text(encoding="utf-8"))
+        if STRICT:
+            raise
+        return {"now": [], "chapters": [], "records": [], "habits": [], "reading": [], "kitchen": {}, "awards": []}
+
+
 def fetch() -> dict:
     user = safe(lambda: api(f"/users/{USER}"), {}, "profile", STRICT)
     repos = safe(list_repos, [], "repos", STRICT)
     prs = safe(merged_prs, 0, "merged PRs", STRICT)
     total, weeks, real = calendar()
     return {
+        "site": site_data(),
         "since": int(str(user.get("created_at") or "2021")[:4]),
         "followers": user.get("followers", 0),
         "public_repos": user.get("public_repos", len(repos)),
@@ -805,15 +1083,15 @@ def level_of(exp: int) -> tuple[int, int, int]:
 def chip(x: int, y: int, w: int, icon: str, value: str, name: str) -> str:
     return (
         panel(x, y, w, 64, 4, DEEP, DARK)
-        + pixmap(ICONS[icon], x + 16, y + 14, 3, {"#": MID})
-        + label(fit(value, 4, w - 60), x + 48, y + 10, 4, FG)
-        + label(fit(name, 2, w - 20), x + 16, y + 44, 2, MID)
+        + pixmap(ICONS[icon], x + 16, y + 11, 3, {"#": MID})
+        + label(fit(value, 4, w - 60), x + 48, y + 8, 4, FG)
+        + label(fit(name, 2, w - 20), x + 16, y + 42, 2, MID)
     )
 
 
 def build_status(d: dict) -> str:
-    """One row: level + EXP on the left, four numbers on the right."""
-    W, H = 880, 172
+    """Character sheet. Top: level + EXP | class, traits, perks. Bottom: four numbers."""
+    W, H = 880, 270
     lv, lo, hi = level_of(d["total"])
     body = card(W, H, "STATUS")
 
@@ -832,7 +1110,27 @@ def build_status(d: dict) -> str:
     body.append(label(f"{d['total']}/{hi} EXP", lx, by + 24, 2, MID))
 
     sep = 220
-    body += [rect(sep, yy, 2, 6, DARK) for yy in range(52, H - 30, 12)]
+    body += [rect(sep, yy, 2, 6, DARK) for yy in range(52, 150, 12)]
+
+    # class / traits / perks
+    kx = sep + 24
+    vx = kx + 7 * ADV * 2
+    vw = W - 44 - vx
+    body.append(label("CLASS", kx, 60, 2, MID))
+    cls = PERSONALITY["class"]
+    body.append(label(cls, vx, 56, 3, FG))
+    tx = vx + text_width(cls, 3) + 16
+    tw = text_width(PERSONALITY["type"], 2) + 20
+    body.append(panel(tx, 52, tw, 28, 4, ACCENT, None))
+    body.append(label(PERSONALITY["type"], tx + 10, 59, 2, BG))
+    body.append(label("TRAITS", kx, 96, 2, MID))
+    body.append(label(fit(clean(PERSONALITY["traits"]), 2, vw), vx, 96, 2, FG))
+    perks = " · ".join(clean(h) for h in d["site"].get("habits", []))
+    if perks:
+        body.append(label("PERKS", kx, 128, 2, MID))
+        body.append(label(fit(perks, 2, vw), vx, 128, 2, FG))
+
+    body += [rect(xx, 162, 6, 2, DARK) for xx in range(lx, W - 44, 12)]
 
     # four numbers
     stats = [
@@ -841,16 +1139,205 @@ def build_status(d: dict) -> str:
         ("book", str(d["public_repos"]), "REPOS"),
         ("ally", str(d["followers"]), "FOLLOWERS"),
     ]
-    gap, x0 = 12, sep + 20
-    cw = (W - 44 - x0 - gap * (len(stats) - 1)) // len(stats)
+    gap = 12
+    cw = (W - 2 * lx - gap * (len(stats) - 1)) // len(stats)
     for k, (icon, value, name) in enumerate(stats):
-        body.append(chip(x0 + k * (cw + gap), 58, cw, icon, value, name))
+        body.append(chip(lx + k * (cw + gap), 176, cw, icon, value, name))
 
-    title = (
-        f"{NAME}: LV {lv}, {d['total']} EXP · {d['stars']} stars · {d['prs']} merged PRs · "
-        f"{d['public_repos']} repos · {d['followers']} followers"
+    return svg(W, H, "".join(body), COMMON_CSS, status_alt(d))
+
+
+def status_alt(d: dict) -> str:
+    lv = level_of(d["total"])[0]
+    perks = ", ".join(d["site"].get("habits", []))
+    return (
+        f"Status: LV {lv} · {d['total']} EXP · class {PERSONALITY['class'].title()} ({PERSONALITY['type']}) · "
+        f"{PERSONALITY['traits'].title()}" + (f" · perks: {perks}" if perks else "") + " · "
+        f"{d['stars']} stars · {d['prs']} merged PRs · {d['public_repos']} repos · {d['followers']} followers"
     )
-    return svg(W, H, "".join(body), COMMON_CSS, title)
+
+
+# --------------------------------------------------------------- quests --
+
+KM = re.compile(r"(\d+(?:\.\d+)?)\s*km", re.I)
+
+
+def ride_progress(site: dict, text: str):
+    """(best, goal) for a riding quest whose text names a km goal, else None."""
+    goal = KM.search(text)
+    best = []
+    for r in site.get("records", []):
+        m = KM.search(r.get("title", ""))
+        if r.get("vine") == "cycling" and m:
+            best.append(float(m.group(1)))
+    if not goal or not best:
+        return None
+    return max(best), float(goal.group(1))
+
+
+def quest_icon(verb: str) -> list[str]:
+    v = verb.lower()
+    return next((rows for k, rows in QUEST_ICONS.items() if v.startswith(k)), QUEST_ICONS["scroll"])
+
+
+def build_quests(d: dict) -> str:
+    site = d["site"]
+    W = 880
+    ix, lx, tx = 48, 104, 268  # icon, verb, text columns
+    tw = W - 44 - tx
+    rows, y = [], 84
+    for verb, text in site.get("now", [])[:5]:
+        lines = wrap(clean(text), 2, tw, 2)
+        prog = ride_progress(site, text) if verb.lower().startswith("rid") else None
+        bottom = 4 + len(lines) * 22 + 12 if prog else 4 + (len(lines) - 1) * 22 + 14
+        bottom = max(bottom, 21)  # the verb label is 21px tall
+        rows.append((y, verb, lines, prog))
+        last_bottom = y + bottom
+        y += bottom + 15 + 28
+    H = max(last_bottom + 30, 140) if rows else 140
+
+    body = card(W, H, "NOW")
+    if site.get("updated"):
+        body.append(label(f"UPDATED {clean(site['updated'])}", W - 44, 46, 2, DIM, anchor="end"))
+    for k, (y, verb, lines, prog) in enumerate(rows):
+        if k:
+            body += [rect(xx, y - 16, 6, 2, DARK) for xx in range(ix, W - 44, 12)]
+        body.append(pixmap(quest_icon(verb), ix, y - 2, 3, {"#": FG, "a": ACCENT}))
+        body.append(label(fit(clean(verb), 3, tx - lx - 12), lx, y, 3, FG))
+        for i, line in enumerate(lines):
+            body.append(label(line, tx, y + 4 + i * 22, 2, MID))
+        if prog:
+            best, goal = prog
+            py = y + 4 + len(lines) * 22
+            n = 20
+            done = max(0, min(n, round(best / goal * n)))
+            body += [rect(tx + i * 10, py, 8, 12, DARK) for i in range(n)]
+            body += [
+                rect(tx + i * 10, py, 8, 12, ACCENT, f' class="p" style="animation-delay:{0.4 + i * 0.05:.2f}s"')
+                for i in range(done)
+            ]
+            body.append(label(f"BEST {best:g} / {goal:g} KM", tx + n * 10 + 12, py, 2, FG))
+    if not rows:
+        body.append(label("NOTHING ON THE LOG RIGHT NOW", ix, 64, 2, MID))
+    return svg(W, H, "".join(body), COMMON_CSS, quests_alt(d))
+
+
+def quests_alt(d: dict) -> str:
+    items = "; ".join(f"{v}: {t}" for v, t in d["site"].get("now", []))
+    return f"Now — {items}" if items else "Now"
+
+
+# ------------------------------------------------------------- chapters --
+
+
+def build_chapters(d: dict) -> str:
+    chapters = d["site"].get("chapters", [])[-5:]
+    n = max(1, len(chapters))
+    W = 880
+    seg_w = (W - 88) // max(1, len(chapters))
+    name_lines = max((len(wrap(clean(c.get("name", "")), 2, seg_w - 16, 2)) for c in chapters), default=1)
+    H = 96 + 64 + 18 + name_lines * 20 + 4 + 14 + 30  # tile top + tile + gap + name + date + padding
+    body = card(W, H, "CHAPTERS")
+    css = [COMMON_CSS]
+    seg = (W - 88) // n
+    ts, tile, ty = 4, 64, 96  # icon pixel size, tile size, tile top
+    cy = ty + tile // 2
+    centers = [44 + seg * i + seg // 2 for i in range(n)]
+    cur = next((i for i, c in enumerate(chapters) if c.get("end") == "now"), n - 1)
+
+    # the path: solid where it has been walked, dim ahead
+    for i in range(n - 1):
+        a, b = centers[i] + tile // 2 + 8, centers[i + 1] - tile // 2 - 8
+        color = FG if i < cur else DIM
+        body += [rect(x, cy - 2, 6, 4, color) for x in range(a, b - 4, 12)]
+
+    for i, c in enumerate(chapters):
+        x = centers[i] - tile // 2
+        now = i == cur
+        body.append(panel(x + 4, ty + 4, tile, tile, 4, DARK, None))  # drop shadow
+        body.append(panel(x, ty, tile, tile, 4, FG, ACCENT if now else None))
+        icon = MAP_ICONS.get(c.get("key", ""), MAP_ICONS["flag"])
+        iw, ih = len(icon[0]) * ts, len(icon) * ts
+        body.append(pixmap(icon, x + (tile - iw) // 2, ty + (tile - ih) // 2, ts))
+        if i < cur:  # cleared: a check badge on the tile's top-right corner
+            body.append(panel(x + tile - 14, ty - 12, 26, 26, 4, BG, ACCENT))
+            body.append(pixmap(["    a", "   a ", "a a  ", " a   "], x + tile - 9, ty - 5, 3, {"a": ACCENT}))
+        name = wrap(clean(c.get("name", "")), 2, seg - 16, 2)
+        ly = ty + tile + 18
+        for k, line in enumerate(name):
+            body.append(label(line, centers[i], ly + k * 20, 2, FG, anchor="middle"))
+        span = fit(clean(c.get("span", "")), 2, seg - 16)
+        body.append(label(span, centers[i], ly + len(name) * 20 + 4, 2, ACCENT if now else MID, anchor="middle"))
+
+    if chapters:
+        # YOU ARE HERE + the walker hopping beside the current tile
+        mx = centers[cur]
+        body.append(label("YOU ARE HERE", mx, 52, 2, ACCENT, anchor="middle", extra=' class="bl"'))
+        body.append(label("▼", mx, 70, 2, ACCENT, anchor="middle", extra=' class="bl"'))
+        spr = with_outline(MINI + [MINI_LEGS[0]])
+        sp = 3
+        wx = mx + tile // 2 + 6
+        wy = ty + tile - len(spr) * sp
+        body.append(f'<g class="hop">{pixmap(spr, wx, wy, sp, {"#": BG, ".": FG, "o": FG, "a": ACCENT})}</g>')
+        css.append(".hop{animation:hop 1.2s steps(1,end) infinite}@keyframes hop{50%{transform:translateY(-6px)}}")
+    else:
+        body.append(label("NO CHAPTERS YET", 44, 96, 2, MID))
+    return svg(W, H, "".join(body), "".join(css), chapters_alt(d))
+
+
+def chapters_alt(d: dict) -> str:
+    parts = [f"{c.get('span', '')}: {c.get('name', '')}" for c in d["site"].get("chapters", [])]
+    return ("Chapters — " + " → ".join(parts) + " (you are here)") if parts else "Chapters"
+
+
+# --------------------------------------------------------- achievements --
+
+
+def build_achievements() -> str:
+    """Achievement toasts in a 2x2 grid: icon tile, big value, title, note."""
+    W = 880
+    cols, gap, top = 2, 16, 76
+    tw_ = (W - 88 - gap * (cols - 1)) // cols  # toast width
+    tile, ts = 64, 4
+    tx_off = 14 + tile + 18  # text column inside a toast
+    text_w = tw_ - tx_off - 14
+
+    toasts = []
+    for icon, value, title, note in ACHIEVEMENTS:
+        lines = [(l, FG) for l in wrap(clean(title), 2, text_w, 2)]
+        lines += [(l, MID) for l in wrap(clean(note), 2, text_w, 4 - len(lines))] if note else []
+        toasts.append((icon, clean(value), lines[:4]))
+    rows = (len(toasts) + cols - 1) // cols
+    def block(lines):  # height of value + text lines
+        return 28 + 14 + (len(lines) - 1) * 20 + 14
+
+    th = max(tile + 28, max((block(t[2]) for t in toasts), default=0) + 32)
+    H = top + rows * th + (rows - 1) * gap + 30
+
+    body = card(W, H, "ACHIEVEMENTS")
+    body.append(label(clean(ACHIEVEMENTS_SPAN), W - 44, 46, 2, DIM, anchor="end"))
+    for k, (icon, value, lines) in enumerate(toasts):
+        x = 44 + (k % cols) * (tw_ + gap)
+        y = top + (k // cols) * (th + gap)
+        parts = [panel(x, y, tw_, th, 4, DEEP, DARK)]
+        # icon on a white tile, vertically centred
+        iy = y + (th - tile) // 2
+        rows_ = TROPHY_ICONS.get(icon, MAP_ICONS["flag"])
+        iw, ih = len(rows_[0]) * ts, len(rows_) * ts
+        parts.append(panel(x + 14, iy, tile, tile, 4, FG, None))
+        parts.append(pixmap(rows_, x + 14 + (tile - iw) // 2, iy + (tile - ih) // 2, ts, {"#": BG, "a": ACCENT, "m": DIM}))
+        tx = x + tx_off
+        top_y = y + (th - block(lines)) // 2
+        parts.append(label(fit(value, 4, text_w), tx, top_y, 4, ACCENT))
+        for n, (line, color) in enumerate(lines):
+            parts.append(label(line, tx, top_y + 28 + 14 + n * 20, 2, color))
+        body.append(f'<g class="p" style="animation-delay:{0.3 + k * 0.25:.2f}s">{"".join(parts)}</g>')
+    return svg(W, H, "".join(body), COMMON_CSS, achievements_alt())
+
+
+def achievements_alt() -> str:
+    items = "; ".join(" ".join(x for x in (v, t, n) if x).replace(" · ", ", ") for _, v, t, n in ACHIEVEMENTS)
+    return f"Achievements ({ACHIEVEMENTS_SPAN.replace(' · ', ', ')}): {items}"
 
 
 # ----------------------------------------------------------- cartridges --
@@ -923,9 +1410,6 @@ def build_cart(c: dict, d: dict) -> str:
 
 
 # ------------------------------------------------------------- journey --
-
-MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
-
 
 def build_journey(d: dict) -> str:
     weeks = d["weeks"] or [("", "", 0)]
@@ -1121,6 +1605,9 @@ def main() -> None:
     files = {
         "header.svg": build_header(d),
         "status.svg": build_status(d),
+        "quests.svg": build_quests(d),
+        "chapters.svg": build_chapters(d),
+        "achievements.svg": build_achievements(),
         "journey.svg": build_journey(d),
     }
     for c in CARTRIDGES:
@@ -1128,19 +1615,53 @@ def main() -> None:
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print(f"wrote assets/{name} ({len(content) / 1024:.1f} KB)")
-    update_readme_alts(d)
+    update_readme(d)
 
 
-def update_readme_alts(d: dict) -> None:
-    """Screen readers only see the README alt text, so keep the numbers in it current."""
+def secret_room(site: dict) -> str:
+    """The <details> body: bookshelf, kitchen and awards as plain text (Chinese titles included)."""
+    e = html.escape
+    out = ["<sub>You found the secret room ✨</sub>", ""]
+    books = site.get("reading", [])
+    if books:
+        out += ["<b>📚 On my bookshelf</b>", "", "<sub>"]
+        for b in books:
+            orig = f" {e(b['original'])}" if b.get("original") else ""
+            by = f" · {e(b['author'])}" if b.get("author") else ""
+            note = f" — <i>{e(b['note'])}</i>" if b.get("note") else ""
+            out.append(f"<b>{e(b.get('title', ''))}</b>{orig}{by}{note}<br />")
+        out += ["</sub>", ""]
+    k = site.get("kitchen") or {}
+    lines = []
+    if k.get("dishes"):
+        lines.append("🍲 " + " · ".join(e(x) for x in k["dishes"]))
+    if k.get("pastries"):
+        lines.append("🥖 " + " · ".join(e(x) for x in k["pastries"]))
+    if k.get("filled"):
+        fav = f" (favourite filling: {e(k['favoriteFilling'].lower())})" if k.get("favoriteFilling") else ""
+        lines.append("🥟 " + " &amp; ".join(e(x) for x in k["filled"]) + fav)
+    if lines:
+        out += ["<b>🍳 In my kitchen</b>", "", "<sub>" + "<br />\n".join(lines) + "</sub>", ""]
+    if site.get("awards"):
+        out += ["<b>🏅 Awards</b>", "", "<sub>" + "<br />\n".join(e(a) for a in site["awards"]) + "</sub>", ""]
+    out += [
+        f'<sub>More on <a href="{SITE_URL}">{SITE_URL.split("//")[1]}</a> · '
+        "every card above is drawn pixel by pixel by a tiny script in this repo and redrawn every day.</sub>",
+    ]
+    return "\n".join(out)
+
+
+def update_readme(d: dict) -> None:
+    """Keep the alt text (all a screen reader gets) and the secret room in step with the data."""
     readme = OUT.parent / "README.md"
     if not readme.exists():
         return
-    lv = level_of(d["total"])[0]
     peak = max((w[2] for w in d["weeks"]), default=0)
     alts = {
-        "status.svg": f"Status: LV {lv} · {d['total']} EXP · {d['stars']} stars · "
-        f"{d['prs']} merged PRs · {d['public_repos']} repos · {d['followers']} followers",
+        "status.svg": status_alt(d),
+        "quests.svg": quests_alt(d),
+        "chapters.svg": chapters_alt(d),
+        "achievements.svg": achievements_alt(),
         "journey.svg": f"The last year as a platformer level: {d['total']} contributions, best week {peak}",
     }
     text = readme.read_text(encoding="utf-8")
@@ -1150,6 +1671,12 @@ def update_readme_alts(d: dict) -> None:
             lambda m, a=html.escape(alt, quote=True): m.group(1) + a + m.group(2),
             text,
         )
+    text = re.sub(
+        r"(<!-- secret-room:start -->).*?(<!-- secret-room:end -->)",
+        lambda m: m.group(1) + "\n" + secret_room(d["site"]) + "\n" + m.group(2),
+        text,
+        flags=re.S,
+    )
     readme.write_text(text, encoding="utf-8")
 
 
