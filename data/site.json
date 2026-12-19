@@ -79,7 +79,7 @@
   },
   {
    "key": "founding",
-   "name": "AI startup",
+   "name": "Co-founder",
    "start": "2024-07-01",
    "end": "2024-12-31",
    "span": "Jul – Dec 2024"
@@ -92,11 +92,18 @@
    "span": "Jan – Jun 2025"
   },
   {
-   "key": "now",
-   "name": "Product & operations",
+   "key": "ops",
+   "name": "Operations & DevRel",
    "start": "2025-07-01",
+   "end": "2026-12-17",
+   "span": "Jul 2025 – Dec 2026"
+  },
+  {
+   "key": "now",
+   "name": "Product manager",
+   "start": "2026-12-18",
    "end": "now",
-   "span": "Jul 2025 – now"
+   "span": "Dec 2026 – now"
   }
  ],
  "habits": [
