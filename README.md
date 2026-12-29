@@ -2,7 +2,7 @@
 
 <img src="assets/header.svg" width="100%" alt="XINRUI · LLM tinkerer · OSS contributor — “Staying curious, staying genuine, and staying true to myself.”" />
 
-<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1423 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 197 stars · 22 merged PRs · 12 repos · 18 followers" />
+<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1423 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 198 stars · 22 merged PRs · 11 repos · 18 followers" />
 
 <img src="assets/achievements.svg" width="100%" alt="Achievements (2020–2024, college years): 3 papers as co-first or corresponding author; Silver national award, 2022 Chinese Collegiate Computing Competition; 20+ provincial awards gold &amp; silver; 5 patents &amp; software copyrights" />
 
