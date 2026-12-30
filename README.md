@@ -2,19 +2,19 @@
 
 <img src="assets/header.svg" width="100%" alt="XINRUI · LLM tinkerer · OSS contributor — “Staying curious, staying genuine, and staying true to myself.”" />
 
-<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1423 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 198 stars · 22 merged PRs · 11 repos · 18 followers" />
+<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1425 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 198 stars · 22 merged PRs · 11 repos · 18 followers" />
 
 <img src="assets/achievements.svg" width="100%" alt="Achievements (2020–2024, college years): 3 papers as co-first or corresponding author; Silver national award, 2022 Chinese Collegiate Computing Competition; 20+ provincial awards gold &amp; silver; 5 patents &amp; software copyrights" />
 
 <img src="assets/quests.svg" width="100%" alt="Now — Reading: Meditations, by Marcus Aurelius; Baking: Working on a low-fat, high-protein sandwich loaf; Riding: Aiming for 20.27 km (12.6 mi) on New Year’s Eve to ring in 2027; Thinking: Figuring out who I am and what I really want" />
 
-<img src="assets/chapters.svg" width="100%" alt="Chapters — 2020–2024: College → Jul – Dec 2024: Co-founder → Jan – Jun 2025: Time off → Jul 2025 – Dec 2026: Operations &amp; DevRel → Dec 2026 – now: Product manager (you are here)" />
+<img src="assets/chapters.svg" width="100%" alt="Chapters — 2020–2024: College → Jul – Dec 2024: Co-founder → Jan – Jun 2025: Time off → Jul 2025 – Dec 2026: Operations → Dec 2026 – now: PM &amp; DevRel (you are here)" />
 
 <a href="https://github.com/xinrui-z/free-llm"><img src="assets/cart-free-llm.svg" width="49%" alt="free-llm: free LLM APIs, tools and guides" /></a>
 <a href="https://xinrui-z.github.io"><img src="assets/cart-blog.svg" width="49%" alt="xinrui-z.github.io: my little corner of the web" /></a>
 
 
-<img src="assets/journey.svg" width="100%" alt="The last year as a platformer level: 1423 contributions, best week 109" />
+<img src="assets/journey.svg" width="100%" alt="The last year as a platformer level: 1425 contributions, best week 109" />
 
 <details>
 <summary><sub>PRESS START</sub></summary>
