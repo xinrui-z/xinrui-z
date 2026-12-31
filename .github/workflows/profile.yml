@@ -1,8 +1,6 @@
 name: profile
 
 on:
-  schedule:
-    - cron: "17 0 * * *" # daily, 00:17 UTC
   workflow_dispatch:
   push:
     branches: [main, master]
@@ -30,8 +28,6 @@ jobs:
 
       - name: Draw cards
         run: python scripts/build.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit if changed
         run: |
