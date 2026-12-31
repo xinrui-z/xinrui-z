@@ -1,52 +1,9 @@
-<div align="center">
+<!-- profile:start -->
 
-<img src="assets/header.svg" width="100%" alt="XINRUI · LLM tinkerer · OSS contributor — “Staying curious, staying genuine, and staying true to myself.”" />
+<p>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/name-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/name-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/name-dark.svg"><img src="assets/name-light.svg" width="74%" align="top" alt="Xinrui Zhou"></picture><a href="https://x.com/XinruiZh"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/x-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/x-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/x-dark.svg"><img src="assets/x-light.svg" width="12%" align="top" alt="X"></picture></a><a href="https://xinrui-z.github.io"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/website-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/website-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/website-dark.svg"><img src="assets/website-light.svg" width="14%" align="top" alt="Website"></picture></a>
+<a href="https://x.com/XinruiZh/status/2138215992446607729"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/hero-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" align="top" alt="Make the first call work. DevRel &amp; PM. A cat asleep on a red thread. Writing: What DevRel Taught Me About AI Model Platforms. How a developer gets from finding a model to using it in production, and why the docs are part of the product. Read on X, 30 Dec 2026, 5 min."></picture></a>
+<a href="https://github.com/xinrui-z/free-llm"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/pin-1-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/pin-1-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/pin-1-dark.svg"><img src="assets/pin-1-light.svg" width="50%" align="top" alt="free-llm: Free LLM APIs in one place, with limits, prices and live status. Stars: 31."></picture></a><a href="https://github.com/xinrui-z/xinrui-z.github.io"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/pin-2-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/pin-2-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/pin-2-dark.svg"><img src="assets/pin-2-light.svg" width="50%" align="top" alt="xinrui-z.github.io: My personal site, drawn in 1-bit like an old monochrome screen. Stars: 166."></picture></a>
+</p>
 
-<img src="assets/status.svg" width="100%" alt="Status: LV 11 · 1425 EXP · class Architect (INTJ-A) · Strategic · Independent · Self-Assured · perks: Fitness, Cooking, Cycling, Walking · 198 stars · 22 merged PRs · 11 repos · 18 followers" />
-
-<img src="assets/achievements.svg" width="100%" alt="Achievements (2020–2024, college years): 3 papers as co-first or corresponding author; Silver national award, 2022 Chinese Collegiate Computing Competition; 20+ provincial awards gold &amp; silver; 5 patents &amp; software copyrights" />
-
-<img src="assets/quests.svg" width="100%" alt="Now — Reading: Meditations, by Marcus Aurelius; Baking: Working on a low-fat, high-protein sandwich loaf; Riding: Aiming for 20.27 km (12.6 mi) on New Year’s Eve to ring in 2027; Thinking: Figuring out who I am and what I really want" />
-
-<img src="assets/chapters.svg" width="100%" alt="Chapters — 2020–2024: College → Jul – Dec 2024: Co-founder → Jan – Jun 2025: Time off → Jul 2025 – Dec 2026: Operations → Dec 2026 – now: PM &amp; DevRel (you are here)" />
-
-<a href="https://github.com/xinrui-z/free-llm"><img src="assets/cart-free-llm.svg" width="49%" alt="free-llm: free LLM APIs, tools and guides" /></a>
-<a href="https://xinrui-z.github.io"><img src="assets/cart-blog.svg" width="49%" alt="xinrui-z.github.io: my little corner of the web" /></a>
-
-
-<img src="assets/journey.svg" width="100%" alt="The last year as a platformer level: 1425 contributions, best week 109" />
-
-<details>
-<summary><sub>PRESS START</sub></summary>
-<br />
-
-<!-- secret-room:start -->
-<sub>You found the secret room ✨</sub>
-
-<b>📚 On my bookshelf</b>
-
-<sub>
-<b>Red Star Over China</b> 红星照耀中国 · Edgar Snow — <i>Even in the dead of a northern winter, the heart can bloom like a plum blossom.</i><br />
-<b>The Ming Dynasty, As It Was</b> 明朝那些事儿 · Dangnian Mingyue — <i>Live life on your own terms.</i><br />
-<b>The Last Quarter of the Moon</b> 额尔古纳河右岸 · Chi Zijian — <i>Hardship is just part of life, and letting go is something you have to learn.</i><br />
-<b>Me and the Temple of Earth</b> 我与地坛 · Shi Tiesheng — <i>No need to fear the end, or to fight every hard thing that comes your way.</i><br />
-<b>The Lychee Road</b> 长安的荔枝 · Ma Boyong — <i>The first time through, I missed the point. Later, I saw myself in the story.</i><br />
-</sub>
-
-<b>🍳 In my kitchen</b>
-
-<sub>🍲 Wensi tofu soup · Pork ribs with Longjing tea · White-cut chicken · Braised prawns<br />
-🥖 Steamed buns · Rose buns · Pumpkin buns · Rustic loaves<br />
-🥟 Dumplings &amp; Wontons (favourite filling: shrimp)</sub>
-
-<b>🏅 Awards</b>
-
-<sub>Outstanding Undergraduate Thesis Award, ACF, 2024<br />
-Named a Pioneer Volunteer by the China Foundation for Poverty Alleviation, 2020 and 2021</sub>
-
-<sub>More on <a href="https://xinrui-z.github.io">xinrui-z.github.io</a> · every card above is drawn pixel by pixel by a tiny script in this repo and redrawn every day.</sub>
-<!-- secret-room:end -->
-
-</details>
-
-</div>
+<!-- profile:end -->
